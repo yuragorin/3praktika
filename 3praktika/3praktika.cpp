@@ -3,92 +3,142 @@
 
 #include <iostream>
 #include <list>
-class Detals {
-public:
-	int Number;
-	char Group;
-	char Material;
-	double Ves;
-	double Height;
-	double Weight;
-	double Depth;
-	void AddDetail(int num,char group,char material, double ves) {
-		Number = num;
-		Group = group;
-		Material=material;
-		Ves = ves;
-
-	}
-	void AddDetail(int num, char group, double height, double weight, double depth) {
-
-		Number = num;
-		Group = group;
-		Height = height;
-		Weight = weight;
-		Depth = depth;
-
-
-	}
-	void Print() {
-		std::cout << "number - " << Number << "group -"<< Group<<" material -" << Material<< "ves -" << Ves << std::endl;
-	}
-	union {
-
-		
-	};
+//class Detals {
+//public:
+//	int Number;
+//	char Group;
+//	char Material;
+//	double Ves;
+//	double Height;
+//	double Weight;
+//	double Depth;
+//	void AddDetail(int num,char group,char material, double ves) {
+//		Number = num;
+//		Group = group;
+//		Material=material;
+//		Ves = ves;
+//
+//	}
+//	void AddDetail(int num, char group, double height, double weight, double depth) {
+//
+//		Number = num;
+//		Group = group;
+//		Height = height;
+//		Weight = weight;
+//		Depth = depth;
+//
+//
+//	}
+//	void Print() {
+//		std::cout << "number - " << Number << "group -"<< Group<<" material -" << Material<< "ves -" << Ves << std::endl;
+//	}
+//	int PrintNum() {
+//		return Number;
+//	}
+//	union {
+//
+//		
+//	};
+//};
+union types {
+	int number;
+	char group;
+	char type;
+	double ves;
+	double high;
+	double weight;
+	double length;
 };
 int main()
 {
-	Detals mas[50];
+	//Detals mas[50];
 	double vesa[50];
 	int numbers[50];
 	char groups[50];
-	for (int i=0; i < 4; i++) {
-		int number;
-		std::cout << "number" <<std::endl;
-		std::cin >> number;
-		char group;
+	char type[50];
+	double high[50];
+	double weight[50];
+	double length[50];
+	types logo;
+	std::cout << "iteracii" << std::endl;
+	int it;
+	std::cin >> it;
+	for (int i=0; i < it; i++) {
+		//int number;
+		logo.number = i;
+		numbers[i] = logo.number;
+		//char group;
 		std::cout << "group" << std::endl;
-		std::cin >> group;
-		char type;
-		std::cout << "type" << std::endl;
-		std::cin >> type;
-		double ves;
-		std::cout << "ves" << std::endl;
-		std::cin >> ves;
-	
-		groups[i] = group;
-		
-		numbers[i] = number;
-		
-		vesa[i] = ves;
+		std::cin >> logo.group;
+		groups[i] = logo.group;
+		if (groups[i] == 'a') {
+			std::cout << "type" << std::endl;
+			std::cin >> logo.type;
+			type[i] = logo.type;
+			if (type[i] == 'd') {
+				std::cout << "ves" << std::endl;
 
-		
-		mas->AddDetail(number, group, type, ves);
+				std::cin >> logo.ves;
+				vesa[i] = logo.ves;
+			}
+			else {
+				std::cout << "ves" << std::endl;
+
+				std::cin >> logo.ves;
+				vesa[i] = logo.ves;
+			}
+			
+		}
+		else {
+			std::cout << "high" << std::endl;
+
+			std::cin >> logo.high;
+			high[i] = logo.high;
+			std::cout << "weight" << std::endl;
+
+			std::cin >> logo.weight;
+			weight[i] = logo.weight;
+			std::cout << "length" << std::endl;
+
+			std::cin >> logo.length;
+			length[i] = logo.length;
+
+		}
+
 
 		
 	}
+
 	int proverka = 0;
-	for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < it; i++) {
 
 		proverka = 1;
-		for (int j = 0; j < 3; j++) {
+		for (int j = 0; j < it-1; j++) {
 
 			if (vesa[j] > vesa[j + 1]) {
 				int num;
 				num = vesa[j];
 				vesa[j] = vesa[j + 1];
 				vesa[j + 1] = num;
+				int numbs;
+				numbs = numbers[j];
+				numbers[j] = numbers[j + 1];
+				numbers[j + 1] = numbs;
+
 				proverka = 0;
 
 			}
 		}
-		if (proverka = 1) {
+		if (proverka == 1) {
 			break;
 		}
 	}
-	for (int i = 0; i < 4; i++) {
-		std::cout << "number" << numbers[i] << " group " << groups[i] << "ves" << vesa[i] << std::endl;
+	for (int i = 0; i < it; i++) {
+		if (groups[i] == 'a' && type[i] == 'd') {
+			std::cout << "number" << numbers[i] << " group " << groups[i] << " type " << type[i] << "ves" << vesa[i] << std::endl;
+		}
+
+		
 			
 	}
    
